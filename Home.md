@@ -6,7 +6,7 @@ This SDK is a helper library for the mParticle server-to-server HTTP API, it exp
 
 ## Model Overview
 
-[See here for an overview of the data models in the SDK]().
+[See here for an overview of the data models in the SDK](https://github.com/mParticle/mparticle-python-sdk/wiki/API-Client).
 
 ## HTTP Client Usage
 
