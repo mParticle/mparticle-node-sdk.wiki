@@ -59,18 +59,22 @@ Events are central to many of mParticle's integrations; analytics integrations t
 
 App Events represent specific actions that a user has taken in your app. At minimum they require a name and a type, but can also be associate with a free-form dictionary of key/value pairs.
 
+```python
 app_event = mparticle.AppEvent('Example', 'navigation')
 app_event.timestamp_unix_ms = example_timestamp
 batch.events = [app_event]
+```
 
 ##### LTV Increase
 
 Many integrations support the notion of user-lifetime value or eCommerce transactions, and the LTV Increase event is a special-case of AppEvent that includes a monetary value. LTV Increase events are easy to use though much less descriptive than ProductAction events.
 
+```
 app_event = mparticle.AppEvent('User Value Update', 'transaction')
 app_event.ltv_amount = 19.99
 app_event.timestamp_unix_ms = example_timestamp
 batch.events = [app_event]
+```
 
 #### [CommerceEvent](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/CommerceEvent.md)
 
