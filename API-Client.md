@@ -23,9 +23,11 @@ The EventsAPI class exposes two interfaces:
 - `bulk_upload_events` - Accepts up to 100 `Batch` objects for up to 100 users.
 - `upload_events` - Accepts a single `Batch` object for a single user
 
+```python
 try: 
     api_instance.upload_events(batch)
     # you can also send multiple batches at a time to decrease the amount of network calls
     #api_instance.bulk_upload_events([batch, batch])
 except mparticle.rest.ApiException as e:
     print "Exception while calling mParticle: %s\n" % e
+```
