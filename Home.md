@@ -16,7 +16,7 @@ batch = mparticle.Batch()
 batch.environment = 'development'
 ```
 
-#### [UserIdentities](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/UserIdentities.md)
+#### [User Identities](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/UserIdentities.md)
 
 Most use-cases require that data be associated with a user identity, for example:
 
@@ -30,7 +30,7 @@ identities.email = 'user@example.com'
 batch.identities = identities
 ```
 
-#### [DeviceInformation](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/DeviceInformation.md)
+#### [Device Information](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/DeviceInformation.md)
 
 The `DeviceInformation` object describes a mobile device that should be associated with this batch. Crucially, it exposes properties for device identities (Apple IDFA and Google Advertising ID) which are required for nearly all mParticle Audience integrations.
 
