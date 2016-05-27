@@ -118,9 +118,9 @@ session_end.timestamp_unixtime_ms = example_timestamp + example_duration
 batch.events = [session_start, session_end]
 ```
 
-#### Application State Events
+#### [Application State Events](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/ApplicationStateTransitionEvent.md)
 
-Use these events to represent the nuances of intra-session user-behavior with your app. Install events are crucial to power many attribution integrations and to judge the success of marketing campaigns.
+Use these events to represent the nuances of inter- and intra-session user-behavior with your app. Install events are crucial to power many attribution integrations and to judge the success of marketing campaigns.
 
 ```python
 install = mparticle.ApplicationStateTransitionEvent.get_install_event()
