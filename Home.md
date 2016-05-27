@@ -10,4 +10,4 @@ This SDK is a helper library for the mParticle server-to-server HTTP API, it exp
 
 ## HTTP Client Usage
 
-[See here for how to configure and upload the models described above]().
+[See here for how to configure and upload the models described above](https://github.com/mParticle/mparticle-python-sdk/wiki/Model-Overview).
