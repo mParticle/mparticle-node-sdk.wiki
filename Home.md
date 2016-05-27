@@ -6,7 +6,7 @@ This SDK is a helper library for the mParticle server-to-server HTTP API, it exp
 
 ## Model and API Overview
 
-#### [`Batch`](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/Batch.md)
+#### [Batch](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/Batch.md)
 
 All data sent via the SDK must be encapsulated in a [Batch](https://github.com/mParticle/mparticle-python-sdk/blob/master/mparticle/models/batch.py) object. Each Batch is associated with a **single user**. Batch objects must be associated with an environment (`production` or `development`) to properly silo your testing and production data.
 
@@ -16,7 +16,7 @@ batch = mparticle.Batch()
 batch.environment = 'development'
 ```
 
-#### [`UserIdentities`](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/UserIdentities.md)
+#### [UserIdentities](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/UserIdentities.md)
 
 Most use-cases require that data be associated with a user identity, for example:
 
@@ -30,7 +30,7 @@ identities.email = 'user@example.com'
 batch.identities = identities
 ```
 
-#### [`DeviceInformation`](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/DeviceInformation.md)
+#### [DeviceInformation](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/DeviceInformation.md)
 
 The `DeviceInformation` object describes a mobile device that should be associated with this batch. Crucially, it exposes properties for device identities (Apple IDFA and Google Advertising ID) which are required for nearly all mParticle Audience integrations.
 
@@ -55,10 +55,10 @@ batch.user_attributes = {'Account type': 'trial', 'TrialEndDate':'2016-12-01'}
 
 Events are central to many of mParticle's integrations; analytics integrations typically require events, and you can create mParticle Audiences based on the recency and frequency of different events. All events should be associated with a timestamp reflecting when they actually occurred, otherwise they will be assigned a timestamp when mParticle receives them.
 
-##### [`AppEvent`](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/AppEvent.md)
+##### [AppEvent](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/AppEvent.md)
 
 ##### LTV Increase
 
-##### [`ProductAction`](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/ProductAction.md)
+##### [ProductAction](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/ProductAction.md)
 
 ##### Sessions
