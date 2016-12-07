@@ -9,3 +9,7 @@ This SDK is a helper library for the mParticle server-to-server HTTP API, it exp
 ## HTTP Client Usage
 
 [See here for how to configure and upload the models described above](https://github.com/mParticle/mparticle-python-sdk/wiki/API-Client).
+
+## SQS Upload
+
+[See here for how to upload data via Amazon SQS](https://github.com/mParticle/mparticle-python-sdk/wiki/SQS-Upload).
