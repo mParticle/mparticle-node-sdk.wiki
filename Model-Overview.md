@@ -30,7 +30,7 @@ The `DeviceInformation` object describes a mobile device that should be associat
 
 ```python
 device_info = mparticle.DeviceInformation()
-//set any IDs that you have for this user
+# set any IDs that you have for this user
 device_info.ios_advertising_id = '07d2ebaa-e956-407e-a1e6-f05f871bf4e2'
 device_info.android_advertising_id = 'a26f9736-c262-47ea-988b-0b0504cee874'
 batch.device_info = device_info
@@ -41,7 +41,7 @@ batch.device_info = device_info
 The mParticle audience platform can be powered by only sending a combination of user attributes, used to describe segments of users, and device identities/user identities used to then target those users.
 
 ```python
-//arbitrary example allowing you to create a segment of users trial users
+# arbitrary example allowing you to create a segment of users trial users
 batch.user_attributes = {'Account type': 'trial', 'TrialEndDate':'2016-12-01'}
 ```
 
