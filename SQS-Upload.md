@@ -8,11 +8,28 @@ In order to post messages to an SQS queue you'll need to be familiar with the AW
 
 ### 2. AWS Authentication
 
-mParticle uses IAM Roles to authenticate and permit SQS message-sends. The role you specify will be permitted to send messages only for _your_ organization's mParticle account - contact mParticle to have your role set up.
+In order to support cross-account access, you must setup an IAM role, and a user/credentials with the permission to assume that role. mParticle will then grant access to the role.
 
-See how to use the `AssumeRole` API with Boto3 here: https://boto3.readthedocs.io/en/latest/guide/configuration.html#assume-role-provider
+1. [Create an IAM role](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create.html)
+2. [Edit or create a new policy for a user to assume the role](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_permissions-to-switch.html)
+3. Boto has the ability to automatically assume the role you created. You can configure the profile to use as in this example:
 
-Additionally, you must identify to which mParticle _Input_ each `Batch` object should be assigned based on the Input's API key (see below).
+    ```
+    # In ~/.aws/credentials:
+    [example-user]
+    aws_access_key_id=foo
+    aws_access_key_id=bar
+
+    # In ~/.aws/config
+    # specify the role you created as the role_arn
+    [profile crossaccount-example]
+    role_arn=arn:aws:iam:...
+    source_profile=example-user
+    ```
+
+    [See more about how to use the `AssumeRole` API with Boto3 here](https://boto3.readthedocs.io/en/latest/guide/configuration.html#assume-role-provider)
+
+4. Send the full ARN of the role to mParticle, and we will provide you with an SQS URL to use.
 
 ### 3. Constructing a `Batch`
 
@@ -47,12 +64,15 @@ message = json.dumps(mparticle.ApiClient.sanitize_for_serialization(batches))
 
 #### Retrieve a reference to the queue
 
+Using the profile you set up in `~/.aws/config` above, grab a reference to the mParticle queue:
+
 ```python
+import boto3
+boto3.setup_default_session(profile_name='crossaccount-example')
 sqs = boto3.resource('sqs')
 # mParticle to provide the queue name
 queue = sqs.get_queue_by_name(QueueName='REPLACE ME')
 ```
-
 
 #### Upload the message
 
@@ -106,6 +126,7 @@ batches = [batch]
 # batches = batch
 
 # Serialize the upload - SQS allows for up to 256KB per message
+boto3.setup_default_session(profile_name='crossaccount-example')
 message = json.dumps(ApiClient.sanitize_for_serialization(batches))
 sqs = boto3.resource('sqs')
 
