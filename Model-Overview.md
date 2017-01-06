@@ -55,7 +55,7 @@ App Events represent specific actions that a user has taken in your app. At mini
 
 ```python
 app_event = mparticle.AppEvent('Example', 'navigation')
-app_event.timestamp_unix_ms = example_timestamp
+app_event.timestamp_unixtime_ms = example_timestamp
 batch.events = [app_event]
 ```
 
@@ -66,7 +66,7 @@ Many integrations support the notion of user-lifetime value or eCommerce transac
 ```
 app_event = mparticle.AppEvent('User Value Update', 'transaction')
 app_event.ltv_amount = 19.99
-app_event.timestamp_unix_ms = example_timestamp
+app_event.timestamp_unixtime_ms = example_timestamp
 batch.events = [app_event]
 ```
 
