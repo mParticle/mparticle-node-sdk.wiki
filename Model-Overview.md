@@ -18,7 +18,7 @@ Most use-cases require that data be associated with a user identity, for example
 ```javascript
 var user_identities = new mParticle.UserIdentities();
 user_identities.customerid = '123456'
-batch.user_identities
+batch.user_identities = user_identities;
 ```
 
 ## [Device Information](https://github.com/mParticle/mparticle-node-sdk/blob/master/docs/DeviceInformation.md)
