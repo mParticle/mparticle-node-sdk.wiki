@@ -95,15 +95,15 @@ batch.events = [commerce_event]
 
 ### Session Events
 
-The [SessionStartEvent](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/SessionStartEvent.md) and [SessionEndEvent](https://github.com/mParticle/mparticle-python-sdk/blob/master/docs/SessionEndEvent.md) should be used to describe the details of user session such as its length, which is a common metric used in many mParticle integrations. Additonally, length, recency, and frequency of sessions are powerful data-points by which an mParticle audience can be defined.
+The [SessionStartEvent](https://github.com/mParticle/mparticle-node-sdk/blob/master/docs/SessionStartEvent.md) and [SessionEndEvent](https://github.com/mParticle/mparticle-node-sdk/blob/master/docs/SessionEndEvent.md) should be used to describe the details of user session such as its length, which is a common metric used in many mParticle integrations. Additonally, length, recency, and frequency of sessions are powerful data-points by which an mParticle audience can be defined.
 
-```python
-session_start = mparticle.SessionStartEvent()
+```javascript
+session_start = new mParticle.SessionStartEvent()
 session_start.session_id = 12345678
 session_start.timestamp_unixtime_ms = example_timestamp
 
-session_end = mparticle.SessionEndEvent()
-session_end.session_id = session_start.session_id # its mandatory that these match
+session_end = new mParticle.SessionEndEvent()
+session_end.session_id = session_start.session_id # it's mandatory that these match
 session_end.session_duration_ms = example_duration
 session_end.timestamp_unixtime_ms = example_timestamp + example_duration
 
