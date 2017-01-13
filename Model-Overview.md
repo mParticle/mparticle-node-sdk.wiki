@@ -16,7 +16,7 @@ Most use-cases require that data be associated with a user identity, for example
 - Several marketing automation and audience integrations are powered by email. 
 
 ```javascript
-user_identities = new mParticle.UserIdentities();
+var user_identities = new mParticle.UserIdentities();
 user_identities.customerid = '123456'
 batch.user_identities
 ```
@@ -66,17 +66,17 @@ The CommerceEvent is central to mParticle’s eCommerce measurement. CommerceEve
 - Impression-based: Used to measure interactions with impressions of products and product-listings
 
 ```node
-product = new mParticle.Product();
+var product = new mParticle.Product();
 product.name = 'Example Product';
 product.id = 'sample-sku';
 product.price = 19.99;
 
-product_action = new mParticle.ProductAction('purchase');
+var product_action = new mParticle.ProductAction('purchase');
 product_action.products = [product];
 product_action.tax_amount = 1.50;
 product_action.total_amount = 21.49;
 
-commerce_event = new mParticle.CommerceEvent();
+var commerce_event = new mParticle.CommerceEvent();
 commerce_event.product_action = product_action;
 commerce_event.timestamp_unixtime_ms = 1484322995852 //replace with time of transaction
 
@@ -88,7 +88,7 @@ batch.addEvent(commerce_event);
 The [SessionStartEvent](https://github.com/mParticle/mparticle-node-sdk/blob/master/src/model/SessionStartEvent.js) and [SessionEndEvent](https://github.com/mParticle/mparticle-node-sdk/blob/master/src/model/SessionEndEvent.js) should be used to describe the details of user session such as its length, which is a common metric used in many mParticle integrations. Additonally, length, recency, and frequency of sessions are powerful data-points by which an mParticle audience can be defined.
 
 ```javascript
-session_start = new mParticle.SessionStartEvent();
+var session_start = new mParticle.SessionStartEvent();
 session_start.session_id = 12345678;
 session_start.timestamp_unixtime_ms = example_timestamp;
 
