@@ -51,7 +51,7 @@ Events are central to many of mParticle's integrations; analytics integrations t
 App Events represent specific actions that a user has taken in your app. At minimum they require a name and a type, but can also be associate with a free-form dictionary of key/value pairs.
 
 ```javascript
-var event = new mParticle.AppEvent(mParticle.AppEvent.CustomEventType.Navigation, 
+var event = new mParticle.AppEvent(mParticle.AppEvent.CustomEventType.navigation, 
   'Hello World');
 
 batch.addEvent(event);
