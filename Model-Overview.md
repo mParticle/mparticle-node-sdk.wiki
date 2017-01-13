@@ -85,7 +85,7 @@ batch.addEvent(commerce_event);
 
 ### Session Events
 
-The [SessionStartEvent](https://github.com/mParticle/mparticle-node-sdk/blob/master/docs/SessionStartEvent.md) and [SessionEndEvent](https://github.com/mParticle/mparticle-node-sdk/blob/master/docs/SessionEndEvent.md) should be used to describe the details of user session such as its length, which is a common metric used in many mParticle integrations. Additonally, length, recency, and frequency of sessions are powerful data-points by which an mParticle audience can be defined.
+The [SessionStartEvent](https://github.com/mParticle/mparticle-node-sdk/blob/master/src/model/SessionStartEvent.js) and [SessionEndEvent](https://github.com/mParticle/mparticle-node-sdk/blob/master/src/model/SessionEndEvent.js) should be used to describe the details of user session such as its length, which is a common metric used in many mParticle integrations. Additonally, length, recency, and frequency of sessions are powerful data-points by which an mParticle audience can be defined.
 
 ```javascript
 session_start = new mParticle.SessionStartEvent()
