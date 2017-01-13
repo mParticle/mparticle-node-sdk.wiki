@@ -30,7 +30,7 @@ batch.user_identities.customerid = '123456' // identify the user (required)
 
 batch.user_attributes = {'hair color': 'brown'}
 
-var event = new mParticle.AppEvent(mParticle.AppEvent.CustomEventType.Navigation, 
+var event = new mParticle.AppEvent(mParticle.AppEvent.CustomEventType.navigation, 
   'Hello World');
 
 batch.addEvent(event);
