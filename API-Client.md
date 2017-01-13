@@ -22,6 +22,21 @@ The EventsAPI class exposes two interfaces:
 - `uploadEvents` - Accepts a single `Batch` object for a single user
 
 ```javascript
+
+var batch = new mParticle.Batch(mParticle.Batch.Environment.development);
+
+batch.user_identities = new mParticle.UserIdentities();
+batch.user_identities.customerid = '123456' // identify the user (required)
+
+batch.user_attributes = {'hair color': 'brown'}
+
+var event = new mParticle.AppEvent(mParticle.AppEvent.CustomEventType.Navigation, 
+  'Hello World');
+
+batch.addEvent(event);
+
+var body = [batch]; // {[Batch]} Up to 100 Batch objects
+
 var callback = function(error, data, response) {
   if (error) {
     console.error(error);
