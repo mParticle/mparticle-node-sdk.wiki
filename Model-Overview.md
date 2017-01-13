@@ -57,17 +57,6 @@ var event = new mParticle.AppEvent(mParticle.AppEvent.CustomEventType.Navigation
 batch.addEvent(event);
 ```
 
-#### LTV Increase
-
-Many integrations support the notion of user-lifetime value or eCommerce transactions, and the LTV Increase event is a special-case of AppEvent that includes a monetary value. LTV Increase events are easy to use though much less descriptive than ProductAction events.
-
-```
-app_event = mparticle.AppEvent('User Value Update', 'transaction')
-app_event.ltv_amount = 19.99
-app_event.timestamp_unixtime_ms = example_timestamp
-batch.events = [app_event]
-```
-
 ### [CommerceEvent](https://github.com/mParticle/mparticle-node-sdk/blob/master/docs/CommerceEvent.md)
 
 The CommerceEvent is central to mParticle’s eCommerce measurement. CommerceEvents can contain many data points but it's important to understand that there are 3 core variations:
@@ -76,21 +65,22 @@ The CommerceEvent is central to mParticle’s eCommerce measurement. CommerceEve
 - Promotion-base: Used to measure datapoints associated with internal promotions or campaigns
 - Impression-based: Used to measure interactions with impressions of products and product-listings
 
-```python
-product = mparticle.Product()
-product.name = 'Example Product'
-product.id = 'sample-sku'
-product.price = 19.99
+```node
+product = new mParticle.Product();
+product.name = 'Example Product';
+product.id = 'sample-sku';
+product.price = 19.99;
 
-product_action = mparticle.ProductAction('purchase')
-product_action.products = [product]
-product_action.tax_amount = 1.50
-product_action.total_amount = 21.49
+product_action = new mParticle.ProductAction('purchase');
+product_action.products = [product];
+product_action.tax_amount = 1.50;
+product_action.total_amount = 21.49;
 
-commerce_event = mparticle.CommerceEvent(product_action)
-commerce_event.timestamp_unixtime_ms = example_timestamp
+commerce_event = new mParticle.CommerceEvent();
+commerce_event.product_action = product_action;
+commerce_event.timestamp_unixtime_ms = 1484322995852 //replace with time of transaction
 
-batch.events = [commerce_event]
+batch.addEvent(commerce_event);
 ```
 
 ### Session Events
