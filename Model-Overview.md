@@ -26,11 +26,11 @@ batch.user_identities = user_identities;
 The `DeviceInformation` object describes a mobile device that should be associated with this batch. Crucially, it exposes properties for device identities (Apple IDFA and Google Advertising ID) which are required for nearly all mParticle Audience integrations.
 
 ```javascript
-device_info = new mParticle.DeviceInformation()
+var device_info = new mParticle.DeviceInformation();
 # set any IDs that you have for this user
-device_info.ios_advertising_id = '07d2ebaa-e956-407e-a1e6-f05f871bf4e2'
-device_info.android_advertising_id = 'a26f9736-c262-47ea-988b-0b0504cee874'
-batch.device_info = device_info
+device_info.ios_advertising_id = '07d2ebaa-e956-407e-a1e6-f05f871bf4e2';
+device_info.android_advertising_id = 'a26f9736-c262-47ea-988b-0b0504cee874';
+batch.device_info = device_info;
 ```
 
 ## User Attributes
@@ -39,7 +39,7 @@ The mParticle audience platform can be powered by only sending a combination of 
 
 ```javascript
 # arbitrary example allowing you to create a segment of users trial users
-batch.user_attributes = {'Account type': 'trial', 'TrialEndDate':'2016-12-01'}
+batch.user_attributes = {'Account type': 'trial', 'TrialEndDate':'2016-12-01'};
 ```
 
 ## Events
