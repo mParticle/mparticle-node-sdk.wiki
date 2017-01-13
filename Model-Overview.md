@@ -78,7 +78,7 @@ product_action.total_amount = 21.49;
 
 var commerce_event = new mParticle.CommerceEvent();
 commerce_event.product_action = product_action;
-commerce_event.timestamp_unixtime_ms = 1484322995852 //replace with time of transaction
+commerce_event.timestamp_unixtime_ms = 1484322995852; //replace with time of transaction
 
 batch.addEvent(commerce_event);
 ```
