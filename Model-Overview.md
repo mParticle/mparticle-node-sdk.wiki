@@ -93,27 +93,9 @@ session_start.session_id = 12345678
 session_start.timestamp_unixtime_ms = example_timestamp
 
 session_end = new mParticle.SessionEndEvent()
-session_end.session_id = session_start.session_id # it's mandatory that these match
+session_end.session_id = session_start.session_id // it's mandatory that these match
 session_end.session_duration_ms = example_duration
 session_end.timestamp_unixtime_ms = example_timestamp + example_duration
 
 batch.events = [session_start, session_end]
-```
-
-### [Application State Events](https://github.com/mParticle/mparticle-node-sdk/blob/master/docs/ApplicationStateTransitionEvent.md)
-
-Use these events to represent the nuances of inter- and intra-session user-behavior with your app. Install events are crucial to power many attribution integrations and to judge the success of marketing campaigns.
-
-```python
-install = mparticle.ApplicationStateTransitionEvent.get_install_event()
-install.timestamp_unixtime_ms = example_timestamp
-
-upgrade = mparticle.ApplicationStateTransitionEvent.get_upgrade_event()
-upgrade.timestamp_unixtime_ms = example_timestamp
-
-foreground = mparticle.ApplicationStateTransitionEvent.get_foreground_event()
-foreground.timestamp_unixtime_ms = example_timestamp
-
-background = mparticle.ApplicationStateTransitionEvent.get_background_event()
-background.timestamp_unixtime_ms = example_timestamp
 ```
